@@ -1,0 +1,10 @@
+{
+  "name": "fearlessforge-c9-draft-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cloud9 x JetBrains Sky's The Limit Hackathon — Pro League of Legends Fearless Draft Bo5 Simulator, Pool Exhaustion Heatmap, and GRID Macro Scouting Engine.",
+  "scripts": {
+    "test": "node --test tests/fearless-engine.test.mjs"
+  },
+  "license": "MIT"
+}

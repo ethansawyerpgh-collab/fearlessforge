@@ -1,0 +1,98 @@
+// Pro Team Scouting Profiles (Cloud9 Blue vs LTA / International Macro Profiles)
+// Can be overridden dynamically via live GRID Esports Series JSON imports.
+
+export const SCOUTING_PROFILES = {
+  cloud9: {
+    id: "cloud9",
+    name: "Cloud9 Kia",
+    shortName: "C9",
+    region: "LTA North",
+    style: "High-Tempo Skirmish & Flex-Heavy Objective Control",
+    blueSideWinRate: 0.68,
+    redSideWinRate: 0.59,
+    firstBloodRate: 0.62,
+    firstDragonRate: 0.64,
+    avgGameMinutes: 31.4,
+    priorityPool: {
+      Top: ["rumble", "ambessa", "ksante", "jax", "aurora"],
+      Jungle: ["vi", "wukong", "sejuani", "skarner", "xin"],
+      Mid: ["orianna", "ahri", "taliyah", "azir", "yone"],
+      Bot: ["kaisa", "varus", "kalista", "ezreal", "jinx"],
+      Support: ["rell", "rakan", "poppy", "nautilus", "renata"],
+    },
+    comfortBans: ["skarner", "kalista", "aurora"],
+    notes: "Thrives when securing triple-flex top/mid/sup drafts and early Grub/Herald skirmish priority.",
+  },
+  lta_rival: {
+    id: "lta_rival",
+    name: "LTA Contender (Early Tempo)",
+    shortName: "RIV",
+    region: "LTA North",
+    style: "Bot-Lane Push, Early Dive & Snowball Herald",
+    blueSideWinRate: 0.61,
+    redSideWinRate: 0.54,
+    firstBloodRate: 0.58,
+    firstDragonRate: 0.55,
+    avgGameMinutes: 30.2,
+    priorityPool: {
+      Top: ["renekton", "ksante", "gnar", "jayce", "rumble"],
+      Jungle: ["xin", "lee", "vi", "nidalee", "maokai"],
+      Mid: ["corki", "ahri", "neeko", "syndra", "taliyah"],
+      Bot: ["kalista", "caitlyn", "varus", "lucian", "jhin"],
+      Support: ["nautilus", "renata", "karma", "leona", "nami"],
+    },
+    comfortBans: ["rumble", "vi", "poppy"],
+    notes: "Relies heavily on Kalista/Varus + Nautilus/Renata bot priority in Games 1-2; pool thins sharply in Games 4-5.",
+  },
+  lck_macro: {
+    id: "lck_macro",
+    name: "International Macro (Scaling Control)",
+    shortName: "INT",
+    region: "LCK / Worlds",
+    style: "Controlled Mid-Jungle Scaling & Front-to-Back Teamfighting",
+    blueSideWinRate: 0.71,
+    redSideWinRate: 0.65,
+    firstBloodRate: 0.49,
+    firstDragonRate: 0.69,
+    avgGameMinutes: 34.8,
+    priorityPool: {
+      Top: ["ksante", "ornn", "gnar", "gwen", "jax"],
+      Jungle: ["sejuani", "maokai", "skarner", "zyra", "viego"],
+      Mid: ["azir", "orianna", "viktor", "smolder", "taliyah"],
+      Bot: ["ezreal", "jinx", "zeri", "xayah", "varus"],
+      Support: ["alistar", "braum", "rell", "lulu", "bard"],
+    },
+    comfortBans: ["ambessa", "kalista", "vi"],
+    notes: "Will trade early grubs for Dragon stack and 3-item Azir/Jinx/Ornn spikes; pinch engage tanks in Game 3+.",
+  },
+};
+
+export const SAMPLE_GRID_SERIES_JSON = {
+  seriesId: "grid-lol-2027-lta-finals-01",
+  tournament: "LTA Split 1 Playoffs — Fearless Bo5 (Sample GRID Payload)",
+  format: "best-of-5-fearless",
+  teams: [
+    { id: "c9", name: "Cloud9 Kia", shortName: "C9" },
+    { id: "rival", name: "LTA Contender", shortName: "RIV" },
+  ],
+  games: [
+    {
+      sequenceNumber: 1,
+      winnerSide: "blue",
+      durationSeconds: 1842,
+      blueBans: ["Skarner", "Kalista", "Aurora", "Renata Glasc", "Nautilus"],
+      redBans: ["Rumble", "Vi", "Poppy", "Rakan", "Alistar"],
+      bluePicks: ["K'Sante", "Wukong", "Orianna", "Kai'Sa", "Rell"],
+      redPicks: ["Renekton", "Xin Zhao", "Ahri", "Varus", "Leona"],
+    },
+    {
+      sequenceNumber: 2,
+      winnerSide: "red",
+      durationSeconds: 2055,
+      blueBans: ["Vi", "Rumble", "Maokai", "Taliyah", "Gwen"],
+      redBans: ["Skarner", "Aurora", "Azir", "Poppy", "Braum"],
+      bluePicks: ["Gnar", "Sejuani", "Corki", "Ezreal", "Karma"],
+      redPicks: ["Ambessa", "Nocturne", "Neeko", "Jinx", "Lulu"],
+    },
+  ],
+};

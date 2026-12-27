@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FearlessForge — Cloud9 Pro League of Legends Fearless Draft Bo5 &amp; Macro Scouting Engine</title>
+  <meta name="description" content="Real-time Bo5 Fearless Draft simulator, cross-game role-pool exhaustion heatmap, 5-axis composition radar, explainable pick/ban engine, and GRID series JSON importer built for Cloud9 x JetBrains Sky's The Limit.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-block">
+        <span class="pill-tag">Cloud9 &times; JetBrains &middot; League of Legends Fearless Draft</span>
+        <h1>FearlessForge</h1>
+        <p class="subtitle">Bo5 True Fearless Draft War-Table &middot; Cross-Game Role-Pool Exhaustion Heatmap &middot; GRID Series Importer</p>
+      </div>
+
+      <div class="scoreboard" aria-label="Best of 5 Series Score">
+        <div class="team-select">
+          <label>Blue Side
+            <select id="blue-team-select"></select>
+          </label>
+        </div>
+        <div class="score-pill">
+          <span id="blue-score" class="score-blue">0</span>
+          <span class="score-sep">&ndash;</span>
+          <span id="red-score" class="score-red">0</span>
+          <small id="game-badge">GAME 1 / Bo5</small>
+        </div>
+        <div class="team-select">
+          <label>Red Side
+            <select id="red-team-select"></select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Active Turn Banner + Quick Actions -->
+    <section class="turn-bar" aria-live="polite">
+      <div class="turn-info">
+        <span id="turn-pill" class="turn-pill is-blue">STEP 1/20 &middot; BLUE BAN (BB1)</span>
+        <span id="lock-summary" class="lock-summary">Fearless Locks: 0 champions locked from previous games</span>
+      </div>
+      <div class="turn-controls">
+        <button type="button" id="btn-load-grid-sample" class="btn btn-sky">Load GRID Game 1–2 Sample (20 Locks)</button>
+        <button type="button" id="btn-auto-step" class="btn btn-ghost">Auto-Pick Best Step</button>
+        <button type="button" id="btn-auto-game" class="btn btn-ghost">Sim Rest of Game</button>
+        <button type="button" id="btn-undo" class="btn btn-ghost">Undo</button>
+        <button type="button" id="btn-reset-series" class="btn btn-danger-outline">Reset Bo5</button>
+      </div>
+    </section>
+
+    <p id="status-banner" class="status-banner" role="alert" hidden></p>
+
+    <!-- Game Complete Bar -->
+    <section id="complete-game-bar" class="complete-bar" hidden>
+      <div>
+        <strong>Game <span id="complete-game-num">1</span> Draft Complete (20/20)!</strong>
+        <span>Record the game winner to permanently Fearless-lock all 10 picked champions and advance to the next game.</span>
+      </div>
+      <div class="complete-actions">
+        <button type="button" id="btn-blue-win" class="btn btn-blue">Blue Side Won Game</button>
+        <button type="button" id="btn-red-win" class="btn btn-red">Red Side Won Game</button>
+      </div>
+    </section>
+
+    <!-- Main 3-Column Draft War-Table -->
+    <section class="draft-board">
+      <!-- Blue Side -->
+      <aside class="side-panel blue-panel" aria-label="Blue Side Draft">
+        <div class="side-head">
+          <h2 id="blue-name-head">Cloud9 Kia</h2>
+          <span id="blue-identity" class="identity-tag">Unformed</span>
+        </div>
+        <div class="bans-row" id="blue-bans"></div>
+        <div class="picks-col" id="blue-picks"></div>
+        <div class="comp-meta" id="blue-comp-meta"></div>
+      </aside>
+
+      <!-- Center: Live Recommendations + Champion Grid -->
+      <section class="center-panel">
+        <div class="rec-card">
+          <div class="rec-head">
+            <h3>Explainable Next-Step Recommendations</h3>
+            <span id="rec-context" class="muted-small">Click any card to execute</span>
+          </div>
+          <div id="rec-list" class="rec-list"></div>
+        </div>
+
+        <div class="pool-card">
+          <div class="pool-toolbar">
+            <div class="role-filters" id="role-filters">
+              <button type="button" class="filter-btn is-active" data-role="ALL">All (60)</button>
+              <button type="button" class="filter-btn" data-role="Top">Top</button>
+              <button type="button" class="filter-btn" data-role="Jungle">Jungle</button>
+              <button type="button" class="filter-btn" data-role="Mid">Mid</button>
+              <button type="button" class="filter-btn" data-role="Bot">Bot</button>
+              <button type="button" class="filter-btn" data-role="Support">Support</button>
+            </div>
+            <input id="champ-search" type="search" placeholder="Filter champion or tag..." aria-label="Filter champions">
+          </div>
+          <div id="champ-grid" class="champ-grid"></div>
+        </div>
+      </section>
+
+      <!-- Red Side -->
+      <aside class="side-panel red-panel" aria-label="Red Side Draft">
+        <div class="side-head">
+          <h2 id="red-name-head">LTA Contender</h2>
+          <span id="red-identity" class="identity-tag">Unformed</span>
+        </div>
+        <div class="bans-row" id="red-bans"></div>
+        <div class="picks-col" id="red-picks"></div>
+        <div class="comp-meta" id="red-comp-meta"></div>
+      </aside>
+    </section>
+
+    <!-- Analytics Row: Fearless Role-Pool Heatmap + 5-Axis Radar + Completed Games Lockout Log -->
+    <section class="analytics-grid">
+      <div class="panel-card">
+        <h3>Fearless Bo5 Role-Pool Exhaustion Heatmap</h3>
+        <p class="muted-small">Tracks remaining S-tier and total meta champions per role as Games 1&ndash;4 permanently lock out picks.</p>
+        <div id="heatmap-table"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Live 5-Axis Composition Radar (Blue vs. Red)</h3>
+        <p class="muted-small">Deterministic coaching profile across Early Prio, Engage, Scaling, Poke/Range, and Frontline.</p>
+        <div id="radar-host" class="radar-host"></div>
+        <div id="warnings-box" class="warnings-box"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Bo5 Fearless Lockout History &amp; Scouting</h3>
+        <div id="scouting-notes" class="scouting-notes"></div>
+        <div id="history-log" class="history-log"></div>
+      </div>
+    </section>
+
+    <!-- GRID Data Importer + Coaching Dossier Exporter -->
+    <section class="panel-card grid-panel">
+      <div class="grid-panel-head">
+        <div>
+          <h3>GRID Esports Series JSON Importer &amp; Markdown Brief Exporter</h3>
+          <p class="muted-small">Paste any GRID-formatted LoL series JSON (or load our LTA Playoffs sample) to reconstruct live Fearless lockouts immediately, then export a coaching prep brief.</p>
+        </div>
+        <div class="grid-actions">
+          <button type="button" id="btn-import-grid" class="btn btn-sky">Import GRID JSON</button>
+          <button type="button" id="btn-export-brief" class="btn btn-ghost">Generate Coaching Brief</button>
+        </div>
+      </div>
+      <div class="io-split">
+        <textarea id="grid-json-input" rows="7" placeholder='Paste GRID series JSON with "games": [{ "sequenceNumber": 1, "winnerSide": "blue", "bluePicks": [...], "redPicks": [...] }]'></textarea>
+        <textarea id="brief-output" rows="7" readonly placeholder="Click Generate Coaching Brief to export a clean Markdown scouting & Fearless draft prep sheet..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>FearlessForge &middot; MIT Open Source &middot; Built for Cloud9 &times; JetBrains Sky's The Limit Hackathon &middot; Zero external dependencies &middot; 100% deterministic in-browser coaching engine</p>
+  </footer>
+</body>
+</html>
