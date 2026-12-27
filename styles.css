@@ -15,6 +15,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -186,7 +187,7 @@ main { padding: 18px 0 36px; }
   margin-bottom: 14px;
 }
 
-.complete-bar span { display: block; font-size: 12.5px; color: #cbd5e1; }
+.complete-bar .complete-sub { display: block; font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
 .complete-actions { display: flex; gap: 8px; }
 
 .draft-board {
@@ -239,14 +240,17 @@ main { padding: 18px 0 36px; }
   background: #0a101d;
   border: 1px dashed #334155;
   border-radius: 6px;
-  padding: 6px 4px;
+  padding: 6px 3px;
   text-align: center;
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--muted);
-  min-height: 40px;
+  height: 36px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ban-slot.is-filled {
