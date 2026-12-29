@@ -2,6 +2,7 @@
 
 **Built for:** Cloud9 x JetBrains: *Sky's The Limit Hackathon 2026–2027* (Category 2: League of Legends Macro Scouting & Fearless Draft Management)  
 **Live App:** `https://ethansawyerpgh-collab.github.io/fearlessforge/`  
+**Commercial Starter Kit (Polar.sh):** [Bo5 Fearless Draft & Esports Analytics Engine Kit ($29)](https://buy.polar.sh/polar_cl_O0OeQ4C2W2Jc1ScvW1b2TTGyU1P8D6JPRJZYA0ken3q)  
 **License:** MIT
 
 ## Problem Solved for Pro Coaching Staff
